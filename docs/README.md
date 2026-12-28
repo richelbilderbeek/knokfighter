@@ -4,6 +4,7 @@ KnokFighter is a Double Dragon clone with photorealistic graphics
 and one of
 [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games),
 which he programmed together with Joost van den Bogaart.
+Play it [in your browser](play.md) or at [itch.io](https://richelbilderbeek.itch.io/knokfighter).
 
 - [Storyline (pdf)](KnokFighterStory_1_0.pdf)
 - [Storyline (ppt)](KnokFighterStory_1_0.ppt)

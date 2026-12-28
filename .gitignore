@@ -35,3 +35,4 @@ moc_*
 qrc_*
 *.pro.user*
 /knokfighter
+itch_build
