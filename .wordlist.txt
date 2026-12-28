@@ -88,3 +88,6 @@ uppmax
 wordlist
 yml
 Ångström
+Devlog
+devlog
+itchio
