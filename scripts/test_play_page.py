@@ -33,23 +33,22 @@ def get_difference(shot, picture):
     return numpy.abs(a - picture.astype(int)).mean()
 
 
-def find_fighter(shot, name, y):
-    """Get the x coordinate of a fighter, None if that picture is not there."""
+def find_fighter(shot, name, xs, y):
+    """Get at which of these x coordinates a fighter is, None if at none.
+
+    Only a few places are checked, as a kick does not take long.
+    """
     picture = read_picture(name)
     height, width = picture.shape[:2]
     # The bottom-left pixel has the transparent color
     is_visible = (picture != picture[-1, 0]).any(axis=2)
-    best_x = None
-    best_difference = MAX_DIFFERENCE
-    for x in range(0, 800 - width + 1):
+    for x in xs:
         area = shot[y:y + height, x:x + width]
-        if area.shape != picture.shape:
-            break
         difference = numpy.abs(area[is_visible].astype(int)
                                - picture[is_visible].astype(int)).mean()
-        if difference < best_difference:
-            best_x, best_difference = x, difference
-    return best_x
+        if difference < MAX_DIFFERENCE:
+            return x
+    return None
 
 
 def get_health_bar(shot):
@@ -98,22 +97,21 @@ def main():
         frame.click()
         wait_for_picture("the arena", "Background", 150)
         full_health = get_health_bar(screenshot())
-        wait_for("Joost at the right",
-                 lambda shot: find_fighter(shot, "JoostStaatLinks", JOOST_Y),
-                 lambda x: x == 580)
+        def wait_for_fighter(what, name, xs, y):
+            wait_for(what, lambda shot: find_fighter(shot, name, xs, y),
+                     lambda x: x is not None)
+
+        wait_for_fighter("Joost at the right", "JoostStaatLinks",
+                         [580], JOOST_Y)
         page.keyboard.press("ArrowLeft")
-        wait_for("Joost after a step",
-                 lambda shot: find_fighter(shot, "JoostStaatLinks", JOOST_Y),
-                 lambda x: x == 540)
+        wait_for_fighter("Joost after a step", "JoostStaatLinks",
+                         [540], JOOST_Y)
         page.keyboard.press("w")
-        wait_for("a high kick",
-                 lambda shot: find_fighter(shot, "JoostSchoptLangzaamLinks",
-                                           JOOST_Y - 80),
-                 lambda x: x == 540)
-        wait_for("Richel walking to Joost",
-                 lambda shot: find_fighter(shot, "RichelStaatRechts",
-                                           RICHEL_Y),
-                 lambda x: x is not None and x > 100)
+        wait_for_fighter("a high kick", "JoostSchoptLangzaamLinks",
+                         [540], JOOST_Y - 80)
+        # Each step is 40 pixels
+        wait_for_fighter("Richel walking to Joost", "RichelStaatRechts",
+                         range(140, 541, 40), RICHEL_Y)
         wait_for("Joost being hit",
                  lambda shot: numpy.abs(get_health_bar(shot)
                                         - full_health).max(),
