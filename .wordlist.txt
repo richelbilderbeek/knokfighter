@@ -91,3 +91,11 @@ yml
 Devlog
 devlog
 itchio
+GPL
+GoatCounter
+README
+storyline
+knokfighter
+richelbilderbeek
+Debian
+Ubuntu

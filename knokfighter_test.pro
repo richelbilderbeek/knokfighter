@@ -1,34 +1,20 @@
-# Tests for the game, with code coverage measured in CI
-# Run with: ./knokfighter_test
+# Tests of KnokFighter
+#
+# To build and run the tests:
+#
+#   qmake6 knokfighter_test.pro
+#   make
+#   ./knokfighter_test
 
-# Qt version of Knokfighter.
-# The original C++Builder/VCL version is ProjectKnokfighter.bpr
-#
-# Build with:
-#
-#   qmake knokfighter.pro
-#   make           # nmake or jom when using MSVC
+lessThan(QT_MAJOR_VERSION, 6): error("KnokFighter needs Qt 6")
+
 TEMPLATE = app
 TARGET = knokfighter_test
-QT += core gui widgets
 
-# Qt Multimedia is not available for WebAssembly,
-# the web version uses the browser to play sounds
-!wasm {
-  QT += multimedia
-  RESOURCES += knokfighter_sounds.qrc
-}
-CONFIG += c++17
-
-SOURCES += \
-  knokfighter_test.cpp \
-  qtknokfighterwidget.cpp
-
-HEADERS += \
-  qtknokfighterwidget.h
-
-RESOURCES += knokfighter.qrc
+include(knokfighter.pri)
 
 QT += testlib
 CONFIG += console
 CONFIG -= app_bundle
+
+SOURCES += knokfighter_test.cpp

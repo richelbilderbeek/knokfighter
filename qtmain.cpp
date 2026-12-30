@@ -22,7 +22,7 @@
 int main(int argc, char* argv[])
 {
   QApplication a(argc, argv);
-  QApplication::setApplicationName("Knokfighter 1 - Battle of Honour");
+  QApplication::setApplicationName("KnokFighter");
   QtKnokfighterWidget w;
 #ifdef Q_OS_WASM
   // In the browser, the game fills the web page, without a window frame

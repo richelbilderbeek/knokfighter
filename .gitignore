@@ -36,3 +36,16 @@ qrc_*
 *.pro.user*
 /knokfighter
 itch_build
+/docs/knokfighter.deb
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/knokfighter/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars
+*.gcda
+*.gcno
+/knokfighter_test
+/docs/game/
+/docs/knokfighter_windows.zip

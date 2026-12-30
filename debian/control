@@ -1,0 +1,20 @@
+Source: knokfighter
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13), qt6-base-dev, qt6-multimedia-dev
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/knokfighter/
+Vcs-Git: https://github.com/richelbilderbeek/knokfighter.git
+Vcs-Browser: https://github.com/richelbilderbeek/knokfighter
+Rules-Requires-Root: no
+
+Package: knokfighter
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: qt6-qpa-plugins, qt6-wayland
+Description: fighting game with photorealistic graphics
+ A Double Dragon clone, in which Joost must defeat Richel
+ by punching and kicking him.
+ .
+ The fighters are the makers of the game.

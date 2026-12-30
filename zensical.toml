@@ -9,11 +9,18 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# The theme of the website matches the theme of the game
+extra_css = [
+  "stylesheets/knokfighter.css",
+]
+
 nav = [
   { "Start" = "README.md"},
-  "faq.md",
   "play.md",
+  "faq.md",
   { "Screenshots" = "screenshots.md" },
+  { "Requirements" = "requirements.md" },
+  "build.md",
   { "History" = "history.md" },
   { "Devlog" = "devlog.md" },
 ]
@@ -21,7 +28,7 @@ nav = [
 [project.theme]
 # https://zensical.org/docs/setup/basics/?h=theme#theme-variant
 variant = "classic"
-palette.primary = "black"
+palette.primary = "custom"
 
 favicon = "icon.png"
 logo = "icon.png"

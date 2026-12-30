@@ -1,27 +1,16 @@
-# Qt version of Knokfighter.
-# The original C++Builder/VCL version is ProjectKnokfighter.bpr
+# KnokFighter
 #
-# Build with:
+# To build and run the game:
 #
-#   qmake knokfighter.pro
-#   make           # nmake or jom when using MSVC
+#   qmake6 knokfighter.pro
+#   make
+#   ./knokfighter
+
+lessThan(QT_MAJOR_VERSION, 6): error("KnokFighter needs Qt 6")
+
 TEMPLATE = app
 TARGET = knokfighter
-QT += core gui widgets
 
-# Qt Multimedia is not available for WebAssembly,
-# the web version uses the browser to play sounds
-!wasm {
-  QT += multimedia
-  RESOURCES += knokfighter_sounds.qrc
-}
-CONFIG += c++17
+include(knokfighter.pri)
 
-SOURCES += \
-  qtmain.cpp \
-  qtknokfighterwidget.cpp
-
-HEADERS += \
-  qtknokfighterwidget.h
-
-RESOURCES += knokfighter.qrc
+SOURCES += qtmain.cpp

@@ -15,45 +15,28 @@
     You should have received a copy of the GNU General Public License
     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
-// Qt port of the C++Builder/VCL version (UnitFormKnokfighterMain.*).
-// The game logic is kept as close to the original as possible.
 #ifndef QTKNOKFIGHTERWIDGET_H
 #define QTKNOKFIGHTERWIDGET_H
 
-#include <QHash>
-#include <QImage>
+#include <map>
+#include <vector>
+
 #include <QPixmap>
+#include <QPoint>
 #include <QString>
 #include <QTimer>
 #include <QWidget>
 
+#include "fighter.h"
+
+class QPainter;
 class QProgressBar;
 class QSoundEffect;
 
-/// The equivalent of a VCL TImage with AutoSize = true:
-/// a picture at a position, with a Tag
-struct Picture
-{
-  explicit Picture(bool transparent = false) : m_transparent{transparent} {}
+/// The state of the game
+enum class GameState { start_screen, fight, game_over };
 
-  /// Load a picture from the resources, e.g. 'JoostStaatLinks'
-  void load(const QString& name);
-
-  int width() const { return m_image.width(); }
-  int height() const { return m_image.height(); }
-
-  /// The colour of a pixel, without alpha (as a VCL TColor would be)
-  /// Returns 0xFFFFFFFF when out of range
-  QRgb pixel(int x, int y) const;
-
-  bool m_transparent;
-  QImage m_image;
-  QPixmap m_pixmap; //With the transparency mask applied
-  int m_left = 0;
-  int m_top = 0;
-  int m_tag = 0;
-};
-
+/// The game
 class QtKnokfighterWidget : public QWidget
 {
   Q_OBJECT
@@ -61,61 +44,88 @@ class QtKnokfighterWidget : public QWidget
 public:
   explicit QtKnokfighterWidget(QWidget* parent = nullptr);
 
+  const Fighter& get_joost() const noexcept { return m_joost; }
+  const Fighter& get_richel() const noexcept { return m_richel; }
+
+  /// The name of the last sound that was played, for example 'Joostslaatlaag'
+  const QString& get_sound() const noexcept { return m_sound; }
+  GameState get_state() const noexcept { return m_state; }
+
+  /// The version of the game, for example '1.1'
+  static QString get_version();
+
+  /// Is the little cloud shown, that shows a hit?
+  bool is_cloud_visible() const { return m_cloud_timer.isActive(); }
+
+  /// Let the computer control Richel: he walks to Joost and looks at him.
+  /// When Richel is there, the random number, from 0 to and including 5,
+  /// determines his strike, if any
+  void move_richel(const int random_number);
+
+public slots:
+  /// End what Joost does, after checking if he hits Richel
+  void end_joost();
+
+  /// End what Richel does, after checking if he hits Joost
+  void end_richel();
+
+  /// Hide the little cloud and check if a fighter is defeated
+  void hide_cloud();
+
 protected:
   void keyPressEvent(QKeyEvent* event) override;
+  void mousePressEvent(QMouseEvent* event) override;
   void paintEvent(QPaintEvent* event) override;
 
 private:
-  enum class ProgState { UnInitialized, Initialized, PreRunning, Running };
+  GameState m_state{GameState::start_screen};
+  Fighter m_joost;
+  Fighter m_richel;
 
-  ProgState m_program_state = ProgState::UnInitialized;
+  QPixmap m_background;
 
-  int m_joost_health = 1000;
-  int m_richel_health = 1000;
-  int m_richel_bonus = 100; //de damagebonus van een kick, hoger is slechter...
-  int m_joost_bonus = 100;
+  /// The pictures of the little cloud. Each time, a random one is shown
+  std::vector<QPixmap> m_clouds;
+  int m_cloud_index{0};
+  QPoint m_cloud_place;
+  QPixmap m_start_screen;
 
-  Picture m_image_background;
-  Picture m_startscherm;
-  Picture m_joost;
-  Picture m_richel;
-  Picture m_joost_shadow;
-  Picture m_richel_shadow;
-  Picture m_wolk;
+  QTimer m_cloud_timer{this};
+  QTimer m_joost_timer{this};
+  QTimer m_richel_timer{this};
 
-  /// What is drawn on the form, i.e. the VCL FormMain->Canvas
-  QImage m_screen;
+  /// At each timeout, the computer moves Richel
+  QTimer m_computer_timer{this};
 
-  QTimer m_timer_joost;
-  QTimer m_timer_richel;
-  QTimer m_richel_ai_timer;
-  QTimer m_wolk_timer;
+  QProgressBar* m_joost_health_bar{nullptr};
+  QProgressBar* m_richel_health_bar{nullptr};
 
-  QProgressBar* m_richel_health_bar;
-  QProgressBar* m_joost_health_bar;
+  QString m_sound;
 
-  // Unused in the web version
-  QHash<QString, QSoundEffect*> m_sounds;
-  QSoundEffect* m_playing_sound = nullptr;
+  /// Not used in the browser version
+  std::map<QString, QSoundEffect*> m_sounds;
 
-  void createPanels();
+  void create_panels();
 
-  /// Web version only: give the keyboard focus to the game's web page element
-  void focusInBrowser();
+  void draw_fight(QPainter& painter) const;
+  void draw_start_screen(QPainter& painter) const;
 
-  /// Like the Win32 PlaySound with SND_ASYNC: stops the sound being played
-  void playSound(const QString& name);
+  /// End the fight and show the message. After that, go to the start screen
+  void end_fight(const QString& message);
 
-  /// The VCL OnIdle event: called after each event is processed
-  void onIdle();
+  /// Browser version only: give the keyboard focus to the game's web page element
+  void focus_in_browser();
 
-  void onTimerJoost();
-  void onTimerRichel();
-  void onRichelAiTimer();
-  void onWolkTimer();
+  /// Desktop versions only: load the sounds of the strikes of a fighter
+  void load_sounds(const FighterType& type);
 
-  /// Show the message and close the game
-  void gameOver(const QString& message);
+  /// Play a sound. Stops the sound being played
+  void play_sound(const QString& name);
+
+  /// Show a little cloud there, if there is none yet
+  void show_cloud(const QPoint& place);
+  void show_health();
+  void start_fight();
 };
 
 #endif // QTKNOKFIGHTERWIDGET_H

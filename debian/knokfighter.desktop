@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=KnokFighter
+GenericName=Fighting game
+Comment=Defeat Richel in a battle of honour
+Exec=/usr/games/knokfighter
+Icon=knokfighter
+Terminal=false
+Categories=Game;ActionGame;
+Keywords=fight;punch;kick;Double Dragon;

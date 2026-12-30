@@ -4,36 +4,27 @@ KnokFighter is a Double Dragon clone with photorealistic graphics
 and one of
 [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games),
 which he programmed together with Joost van den Bogaart.
-Play it [in your browser](play.md) or at [itch.io](https://richelbilderbeek.itch.io/knokfighter).
 
+![KnokFighter, version 1.1](screenshots/KnokFighter_1_1.png)
+
+- [Play it in your browser](play.md)
+  or at [itch.io](https://richelbilderbeek.itch.io/knokfighter)
+- [Download the Windows version](https://richelbilderbeek.github.io/knokfighter/knokfighter_windows.zip): unzip it and run `knokfighter.exe`
+- [Download the Debian package](https://richelbilderbeek.github.io/knokfighter/knokfighter.deb), for Debian 13 and Ubuntu 24.04 or newer:
+  see [how to install it](#install-on-debian-and-ubuntu)
 - [Storyline (pdf)](KnokFighterStory_1_0.pdf)
 - [Storyline (ppt)](KnokFighterStory_1_0.ppt)
+- [FAQ](faq.md)
+- [Build the game](build.md)
 
-![Start](start.png)
+## Install on Debian and Ubuntu
 
-![GameKnokfighter_1_0.png](GameKnokfighter_1_0.png)
-
-![GameKnokfighter_2_0.png](GameKnokfighter_2_0.png)
-
-## Building the game
-
-The game was originally written in C++Builder 6 using the VCL
-(`ProjectKnokfighter.bpr`).
-There is also a Qt version (`knokfighter.pro`), which is built
-by continuous integration:
-
-- [The Linux build script](https://github.com/richelbilderbeek/knokfighter/blob/main/.github/workflows/build_linux.yaml)
-  checks that the game builds on Linux
-- [The Windows build script](https://github.com/richelbilderbeek/knokfighter/blob/main/.github/workflows/build_windows.yaml)
-  creates a zip file with the Windows executable,
-  which can be downloaded from the workflow run
-
-To build the Qt version locally:
+Download and install the package:
 
 ```bash
-mkdir build
-cd build
-qmake ../knokfighter.pro
-make
+wget https://richelbilderbeek.github.io/knokfighter/knokfighter.deb
+sudo apt install ./knokfighter.deb
 ```
 
+Then start KnokFighter from the menu, or run `knokfighter`.
+To remove it again, run `sudo apt remove knokfighter`.

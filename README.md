@@ -2,11 +2,12 @@
 
 <!-- markdownlint-disable MD013 --><!-- Badges cannot be split up over lines, hence will break 80 characters per line -->
 
+[![Build game](https://github.com/richelbilderbeek/knokfighter/actions/workflows/build_game.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/knokfighter/actions/workflows/build_game.yaml)
 [![Check build](https://github.com/richelbilderbeek/knokfighter/actions/workflows/check_build.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/knokfighter/actions/workflows/check_build.yaml)
 [![check_links](https://github.com/richelbilderbeek/knokfighter/actions/workflows/check_links.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/knokfighter/actions/workflows/check_links.yaml)
 [![Check markdown](https://github.com/richelbilderbeek/knokfighter/actions/workflows/check_markdown.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/knokfighter/actions/workflows/check_markdown.yaml)
 [![Check spelling](https://github.com/richelbilderbeek/knokfighter/actions/workflows/check_spelling.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/knokfighter/actions/workflows/check_spelling.yaml)
-[![codecov](https://codecov.io/gh/richelbilderbeek/knokfighter/branch/main/graph/badge.svg)](https://codecov.io/gh/richelbilderbeek/knokfighter)
+[![codecov](https://codecov.io/gh/richelbilderbeek/knokfighter/branch/main/graph/badge.svg)](https://app.codecov.io/gh/richelbilderbeek/knokfighter/tree/main)
 [![Create Zensical website](https://github.com/richelbilderbeek/knokfighter/actions/workflows/create_zensical_website.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/knokfighter/actions/workflows/create_zensical_website.yaml)
 
 <!-- markdownlint-enable MD013 -->
@@ -15,6 +16,10 @@
 
 The game is built by continuous integration into the folder `docs/game`,
 which is not part of this repository.
+
+![KnokFighter](docs/screenshots/KnokFighter_1_1.png)
+
+See [how to build the game](docs/build.md).
 
 ## Files used by continuous integration scripts
 
